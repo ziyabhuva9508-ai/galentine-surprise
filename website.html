@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Galentine Edition 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Cute Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#fdecec;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:#ff4d6d;
+}
+
+.page{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  animation:fade 0.6s ease-in-out;
+}
+
+.active{display:flex;}
+
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:42px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ff8fab;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,180px);
+  gap:15px;
+  margin-top:20px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.emoji{
+  font-size:24px;
+}
+
+#noBtn{
+  background:#ffd6e0;
+  color:#ff4d6d;
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:pink;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10px);}
+  100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="songs.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Will You Be My Galentine? 💗</h1>
+  <p>Because life is better with my gurlll 💞</p>
+  <button onclick="nextPage(2)">Start Here 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Why I Love Our Friendship… 💕</h1>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">😂</div>
+      <h3>Chaotic Laughs</h3>
+      <p>Those temporary gave us permanent gossips and laughter.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎀</div>
+      <h3>Late Night Talks</h3>
+      <p>Those late night rants and tea spilling sessions that sometimes end up with some deep conversations.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌸</div>
+      <h3>My Safe Place</h3>
+      <p>You understand me like no one else,Where I can say whatever I want to.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💅</div>
+      <h3>Always There</h3>
+      <p>No matter what, other say you were always there when i need you jiyani.</p>
+    </div>
+  </div>
+  <button onclick="nextPage(3)">One More Thing… 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>Will You Be My Galentine? 💘</h1>
+  <div>
+    <button onclick="yesClick()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <h1>YAY! 🎉</h1>
+  <p>Galentine's Date Confirmed 💕</p>
+  <p><b>When:</b> Whenever you want 😌</p>
+  <p><b>Where:</b> Our favorite spot 💗</p>
+  <p>I like me better when I'm with you 💞</p>
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+
+// autoplay after first click
+document.body.addEventListener("click",function(){
+  music.play();
+},{once:true});
+
+function nextPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+  btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+}
+
+function yesClick(){
+  nextPage(4);
+  createConfetti();
+}
+
+function createConfetti(){
+  setInterval(()=>{
+    let conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(conf);
+    setTimeout(()=>{conf.remove();},4000);
+  },150);
+}
+
+// floating hearts always
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.bottom="0px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+},800);
+</script>
+
+</body>
+</html>
+
